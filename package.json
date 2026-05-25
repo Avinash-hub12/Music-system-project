@@ -1,0 +1,12 @@
+{
+  "name": "client-server-romance",
+  "version": "1.0.0",
+  "description": "An interactive animation depicting the romantic connection between a Client and a Server.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

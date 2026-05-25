@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding isn't... Romance?</title>
+  <link rel="stylesheet" href="styles.css?v=1.0.2">
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Ambient Background Stars / Grid -->
+  <div class="grid-background"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Audio Control Button (Floating) -->
+  <button id="audio-toggle-btn" class="floating-audio-btn" title="Toggle Sound">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path id="sound-on-icon" d="M12 3v18l-6-6H2V9h4l6-6zm4.5 9c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 4.45v2.06c2.89.86 5 3.54 5 6.49s-2.11 5.63-5 6.49v2.06c4.01-.91 7-4.49 7-8.55s-2.99-7.64-7-8.55z"/>
+      <path id="sound-off-icon" class="hidden" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.06-2.99-7.64-7-8.55v2.06c2.89.86 5 3.54 5 6.49zM4.27 3L3 4.27 7.73 9H3v6h4l6 6v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 3L9.91 5.09 12 7.18V3z"/>
+    </svg>
+  </button>
+
+  <div class="app-container">
+    <!-- STAGE 1: INTRO TYPEWRITER -->
+    <div id="stage-intro" class="stage active">
+      <div class="intro-content romantic-card">
+        <div class="card-glow"></div>
+        <div class="intro-body">
+          <h1 id="intro-typewriter"></h1>
+          <button id="start-btn" class="glass-btn primary-btn hidden">Explore the Romance</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: THE ROMANCE ANIMATION -->
+    <div id="stage-romance" class="stage">
+      <!-- Top Lyrics Banner (MUJHE etc.) -->
+      <div class="lyrics-banner">
+        <div id="lyric-text" class="lyric-bubble">MUJHE</div>
+      </div>
+
+      <!-- Main Animation Workspace -->
+      <div class="animation-workspace">
+        <div class="threed-plane">
+          <svg id="romance-svg" class="romance-canvas" viewBox="0 0 1000 700">
+            <defs>
+              <!-- 3D Shadow Filters for Glowing Effects -->
+              <filter id="glow-heavy" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="10" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              
+              <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Gradient Definitions for 3D Shading -->
+              <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff4081" />
+                <stop offset="50%" stop-color="#ab47bc" />
+                <stop offset="100%" stop-color="#29b6f6" />
+              </linearGradient>
+
+              <radialGradient id="skinGradient" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffebd3" />
+                <stop offset="60%" stop-color="#fdd1b0" />
+                <stop offset="100%" stop-color="#e0a782" />
+              </radialGradient>
+
+              <radialGradient id="hairGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#5d4037" />
+                <stop offset="70%" stop-color="#3e2723" />
+                <stop offset="100%" stop-color="#1b0000" />
+              </radialGradient>
+
+              <linearGradient id="hairHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8d6e63" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#5d4037" stop-opacity="0" />
+              </linearGradient>
+
+              <radialGradient id="boyHairGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#37474f" />
+                <stop offset="70%" stop-color="#21272a" />
+                <stop offset="100%" stop-color="#0b0f12" />
+              </radialGradient>
+
+              <radialGradient id="irisGirlGradient" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#ab47bc" />
+                <stop offset="70%" stop-color="#4a148c" />
+                <stop offset="100%" stop-color="#000000" />
+              </radialGradient>
+
+              <radialGradient id="irisBoyGradient" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#29b6f6" />
+                <stop offset="70%" stop-color="#01579b" />
+                <stop offset="100%" stop-color="#000000" />
+              </radialGradient>
+
+              <radialGradient id="blushGradient" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff4081" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#ff4081" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="dressGradient" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#3f51b5" />
+                <stop offset="70%" stop-color="#1a237e" />
+                <stop offset="100%" stop-color="#0d1137" />
+              </radialGradient>
+
+              <radialGradient id="suitGradient" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#455a64" />
+                <stop offset="70%" stop-color="#263238" />
+                <stop offset="100%" stop-color="#10171a" />
+              </radialGradient>
+
+              <radialGradient id="capGradient" cx="50%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#02b3e4" />
+                <stop offset="80%" stop-color="#0288d1" />
+                <stop offset="100%" stop-color="#01579b" />
+              </radialGradient>
+
+              <radialGradient id="errorMonsterGradient" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff5252" />
+                <stop offset="70%" stop-color="#d50000" />
+                <stop offset="100%" stop-color="#4a0000" />
+              </radialGradient>
+
+              <radialGradient id="packet3DGradient" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="40%" stop-color="#ff3d00" />
+                <stop offset="80%" stop-color="#b21f00" />
+                <stop offset="100%" stop-color="#550000" />
+              </radialGradient>
+
+              <radialGradient id="patch3DGradient" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="40%" stop-color="#00e676" />
+                <stop offset="80%" stop-color="#00a850" />
+                <stop offset="100%" stop-color="#004a00" />
+              </radialGradient>
+            </defs>
+
+            <!-- Heart-shaped Loop Path -->
+            <path id="heart-path" class="heart-line" 
+                  d="M 270,360 
+                     C 160,200 300,100 480,240 
+                     C 495,255 510,270 500,285 
+                     C 490,300 475,285 490,270 
+                     C 510,250 650,110 730,260
+                     C 810,410 650,550 500,640
+                     C 490,650 480,660 480,670
+                     C 480,680 520,680 520,670
+                     C 520,660 510,650 500,640
+                     C 350,550 190,410 270,360 Z"
+                  fill="none" />
+
+            <!-- Cursive Text inside the Heart -->
+            <text x="500" y="380" id="heart-center-text" class="heart-text">Love</text>
+
+            <!-- Client Entity (Girl) -->
+            <g id="client-entity" class="character-group girl">
+              <!-- Hair back buns -->
+              <circle cx="-32" cy="-28" r="22" fill="url(#hairGradient)" />
+              <circle cx="32" cy="-28" r="22" fill="url(#hairGradient)" />
+              <!-- Hair main base -->
+              <ellipse cx="0" cy="-12" rx="42" ry="38" fill="url(#hairGradient)" />
+              <!-- Tiara/Flowers -->
+              <path d="M -25,-26 C -10,-32 10,-32 25,-26" stroke="#ff4081" stroke-width="4" fill="none" opacity="0.8" />
+              <circle cx="-16" cy="-28" r="5" fill="#ff4081" />
+              <circle cx="-8" cy="-30" r="5" fill="#ff80ab" />
+              <circle cx="0" cy="-31" r="6" fill="#ff4081" />
+              <circle cx="8" cy="-30" r="5" fill="#ff80ab" />
+              <circle cx="16" cy="-28" r="5" fill="#ff4081" />
+              
+              <!-- Face -->
+              <ellipse cx="0" cy="10" rx="38" ry="32" fill="url(#skinGradient)" />
+              
+              <!-- Hair front bangs -->
+              <path d="M -38,-5 C -30,-22 30,-22 38,-5 C 28,-14 -28,-14 -38,-5 Z" fill="url(#hairGradient)" />
+              <!-- Side hair strands -->
+              <path d="M -38,5 C -42,25 -32,45 -30,55 C -34,45 -38,25 -38,5 Z" fill="url(#hairGradient)" />
+              <path d="M 38,5 C 42,25 32,45 30,55 C 34,45 38,25 38,5 Z" fill="url(#hairGradient)" />
+              
+              <!-- Blush cheeks -->
+              <circle cx="-20" cy="20" r="9" fill="url(#blushGradient)" opacity="0.75" />
+              <circle cx="20" cy="20" r="9" fill="url(#blushGradient)" opacity="0.75" />
+              
+              <!-- Left Eye -->
+              <g class="eye-container">
+                <ellipse cx="-16" cy="10" rx="11" ry="10" fill="#fff" />
+                <ellipse cx="-16" cy="10" rx="9" ry="8.5" fill="url(#irisGirlGradient)" />
+                <!-- Pupil -->
+                <circle id="client-pupil-left" cx="-16" cy="10" r="5" fill="#000" />
+                <!-- Gloss specular reflections -->
+                <circle cx="-19" cy="7" r="2.5" fill="#fff" />
+                <circle cx="-13" cy="12" r="1" fill="#fff" />
+              </g>
+              <!-- Right Eye -->
+              <g class="eye-container">
+                <ellipse cx="16" cy="10" rx="11" ry="10" fill="#fff" />
+                <ellipse cx="16" cy="10" rx="9" ry="8.5" fill="url(#irisGirlGradient)" />
+                <!-- Pupil -->
+                <circle id="client-pupil-right" cx="16" cy="10" r="5" fill="#000" />
+                <!-- Gloss specular reflections -->
+                <circle cx="13" cy="7" r="2.5" fill="#fff" />
+                <circle cx="19" cy="12" r="1" fill="#fff" />
+              </g>
+              
+              <!-- Eyelashes -->
+              <path d="M -28,6 C -28,2 -21,1 -18,4" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round" />
+              <path d="M 28,6 C 28,2 21,1 18,4" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round" />
+              
+              <!-- Mouth (Dynamic path updated by JS) -->
+              <path id="client-mouth" d="M -6,24 Q 0,28 6,24" stroke="#d81b60" stroke-width="3" fill="none" stroke-linecap="round" />
+              
+              <!-- Dress -->
+              <path d="M -18,42 L 18,42 L 28,75 L -28,75 Z" fill="url(#dressGradient)" />
+              <ellipse cx="0" cy="75" rx="28" ry="7" fill="#1a237e" />
+              <!-- Pink bow on chest -->
+              <path d="M -8,45 L 8,53 L 8,45 L -8,53 Z" fill="#ff4081" />
+              <circle cx="0" cy="49" r="3" fill="#fff" />
+
+              <!-- Label -->
+              <text x="0" y="105" class="char-label client-label">Client</text>
+            </g>
+
+            <!-- Server Entity (Boy) -->
+            <g id="server-entity" class="character-group boy">
+              <!-- Hair back -->
+              <ellipse cx="0" cy="-10" rx="42" ry="38" fill="url(#boyHairGradient)" />
+              <!-- Face -->
+              <ellipse cx="0" cy="10" rx="38" ry="32" fill="url(#skinGradient)" />
+              
+              <!-- Cool Cap -->
+              <path d="M -34,-6 C -34,-32 34,-32 34,-6 Z" fill="url(#capGradient)" />
+              <path d="M -36,-8 L 40,-18 L 36,-24 L -36,-12 Z" fill="#0288d1" />
+              
+              <!-- Hair front spikes -->
+              <path d="M -30,-5 C -20,-22 20,-22 30,-5 C 20,-12 10,-18 0,-10 C -10,-18 -20,-12 -30,-5 Z" fill="url(#boyHairGradient)" />
+              
+              <!-- Blush cheeks -->
+              <circle cx="-20" cy="20" r="7" fill="url(#blushGradient)" opacity="0.4" />
+              <circle cx="20" cy="20" r="7" fill="url(#blushGradient)" opacity="0.4" />
+              
+              <!-- Left Eye -->
+              <g class="eye-container">
+                <ellipse cx="-16" cy="10" rx="11" ry="10" fill="#fff" />
+                <ellipse cx="-16" cy="10" rx="9" ry="8.5" fill="url(#irisBoyGradient)" />
+                <!-- Pupil -->
+                <circle id="server-pupil-left" cx="-16" cy="10" r="5" fill="#000" />
+                <!-- Gloss specular reflections -->
+                <circle cx="-19" cy="7" r="2.5" fill="#fff" />
+                <circle cx="-13" cy="12" r="1" fill="#fff" />
+              </g>
+              <!-- Right Eye -->
+              <g class="eye-container">
+                <ellipse cx="16" cy="10" rx="11" ry="10" fill="#fff" />
+                <ellipse cx="16" cy="10" rx="9" ry="8.5" fill="url(#irisBoyGradient)" />
+                <!-- Pupil -->
+                <circle id="server-pupil-right" cx="16" cy="10" r="5" fill="#000" />
+                <!-- Gloss specular reflections -->
+                <circle cx="13" cy="7" r="2.5" fill="#fff" />
+                <circle cx="19" cy="12" r="1" fill="#fff" />
+              </g>
+              
+              <!-- Mouth (Dynamic path updated by JS) -->
+              <path id="server-mouth" d="M -6,24 Q 0,28 6,24" stroke="#0277bd" stroke-width="3" fill="none" stroke-linecap="round" />
+              
+              <!-- Suit / Jacket -->
+              <path d="M -20,42 L 20,42 L 24,75 L -24,75 Z" fill="url(#suitGradient)" />
+              <!-- Inner Shirt & Tie -->
+              <path d="M -6,42 L 0,55 L 6,42 Z" fill="#fff" />
+              <path d="M -2,55 L 2,55 L 0,72 Z" fill="#e53935" />
+
+              <!-- Label -->
+              <text x="0" y="105" class="char-label server-label">Server</text>
+            </g>
+
+            <!-- Error Monster Boss (Disturbing block) -->
+            <g id="error-monster" class="character-group error-boss hidden">
+              <!-- Shadow -->
+              <ellipse cx="0" cy="65" rx="55" ry="10" fill="rgba(0,0,0,0.3)" />
+              <!-- Red Cube Body -->
+              <rect x="-55" y="-55" width="110" height="110" rx="16" fill="url(#errorMonsterGradient)" stroke="#ff1744" stroke-width="4" filter="url(#glow-heavy)" />
+              
+              <!-- Angry Brow -->
+              <path d="M -40,-15 L -10,-2" stroke="#111" stroke-width="5" stroke-linecap="round" />
+              <path d="M 40,-15 L 10,-2" stroke="#111" stroke-width="5" stroke-linecap="round" />
+              
+              <!-- Angry Eyes -->
+              <ellipse cx="-20" cy="5" rx="14" ry="12" fill="#ffeb3b" />
+              <ellipse cx="20" cy="5" rx="14" ry="12" fill="#ffeb3b" />
+              <circle cx="-16" cy="5" r="4.5" fill="#000" />
+              <circle cx="16" cy="5" r="4.5" fill="#000" />
+              
+              <!-- Glitch Sharp Teeth / Mouth -->
+              <path d="M -30,28 L -20,38 L -10,28 L 0,38 L 10,28 L 20,38 L 30,28" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" />
+              
+              <!-- Floating glitch particles -->
+              <rect x="-45" y="-45" width="10" height="10" fill="#ffeb3b" class="glitch-bit" opacity="0.7" />
+              <rect x="35" y="25" width="12" height="6" fill="#00e676" class="glitch-bit" opacity="0.7" />
+
+              <text x="0" y="85" class="char-label error-label">ERROR 500</text>
+            </g>
+
+            <!-- Packet Dot (Request/Response) -->
+            <circle id="packet-dot" cx="0" cy="0" r="12" class="packet" filter="url(#glow-heavy)" />
+            
+            <!-- Sparkles & Hearts Layer -->
+            <g id="particle-layer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Center floating Error Alert Action Panel -->
+      <div id="error-card" class="error-action-card hidden">
+        <div class="card-glow"></div>
+        <h3>⚠️ Connection Blocked!</h3>
+        <p>Romance requests are intercepted by Error Monster 500.</p>
+        <button id="deploy-patch-btn" class="glass-btn success-btn">Deploy Romance Patch</button>
+      </div>
+
+      <!-- Controls Panel (Glassmorphism overlay) -->
+      <div class="controls-panel">
+        <div class="control-row">
+          <button id="play-pause-btn" class="control-btn" title="Play/Pause">
+            <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg class="pause-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+          <button id="replay-btn" class="control-btn" title="Replay">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+            </svg>
+          </button>
+          <button id="settings-toggle-btn" class="control-btn" title="Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Settings Sidebar Panel -->
+      <div id="settings-panel" class="settings-sidebar">
+        <div class="settings-header">
+          <h3>Romance Customization</h3>
+          <button id="settings-close-btn">&times;</button>
+        </div>
+        <div class="settings-body">
+          <div class="setting-group">
+            <label for="input-intro-text">Introduction Text</label>
+            <input type="text" id="input-intro-text" value="C♡diNG iSN'T ? R♡maNTic">
+          </div>
+          <div class="setting-group">
+            <label for="input-lyrics">Story Lyrics (comma-separated)</label>
+            <textarea id="input-lyrics" rows="4">AAP, KA, HI, KEHNA, BANTA, KEH, DO, NA, HAAN, KEH, DO, NA, HAAN, KEH, DO, NA, MAIN, SHARMA, KE, KEH, DUNGI, MAINE, BHI, DIL, DIYA, AANKHON, AANKHON, KA, MASLA, ACHHA, THA, AB, LE, JAAO, APNA, BANA, KE, MUJHE, MERI, JAAN</textarea>
+          </div>
+          <div class="setting-group">
+            <label for="theme-color">Packet Color</label>
+            <input type="color" id="theme-color" value="#ff3d00">
+          </div>
+          <button id="save-settings-btn" class="glass-btn primary-btn">Apply Romance Config</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="app.js?v=1.0.2"></script>
+</body>
+</html>
